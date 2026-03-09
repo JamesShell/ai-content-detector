@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <img src="Logo.svg" alt="AI Detector" />
+        </div>
+        <span class="header-title">AI Detector</span>
+      </div>
+      <div class="header-right">
+        <button id="helpBtn" class="icon-btn" title="Help">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 12.5a.75.75 0 110-1.5.75.75 0 010 1.5zm.75-3.5v.25a.75.75 0 01-1.5 0V9.5a.75.75 0 01.75-.75 1.5 1.5 0 10-1.5-1.5.75.75 0 01-1.5 0 3 3 0 113.75 2.75z" fill="currentColor"/></svg>
+        </button>
+        <button id="settingsBtn" class="icon-btn" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 10a2 2 0 100-4 2 2 0 000 4zm6.32-2.88l-1.09-.37a5.46 5.46 0 00-.45-1.08l.5-1.01a.5.5 0 00-.09-.57l-.73-.73a.5.5 0 00-.57-.09l-1.01.5a5.46 5.46 0 00-1.08-.45l-.37-1.09A.5.5 0 009 2H7a.5.5 0 00-.48.32l-.37 1.09a5.46 5.46 0 00-1.08.45l-1.01-.5a.5.5 0 00-.57.09l-.73.73a.5.5 0 00-.09.57l.5 1.01a5.46 5.46 0 00-.45 1.08l-1.09.37A.5.5 0 002 7v2a.5.5 0 00.32.48l1.09.37c.11.38.26.74.45 1.08l-.5 1.01a.5.5 0 00.09.57l.73.73a.5.5 0 00.57.09l1.01-.5c.34.19.7.34 1.08.45l.37 1.09A.5.5 0 007 14h2a.5.5 0 00.48-.32l.37-1.09c.38-.11.74-.26 1.08-.45l1.01.5a.5.5 0 00.57-.09l.73-.73a.5.5 0 00.09-.57l-.5-1.01c.19-.34.34-.7.45-1.08l1.09-.37A.5.5 0 0014 9V7a.5.5 0 00-.32-.48z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main content card -->
+    <main class="card">
+      <div class="domain" id="domainLabel">—</div>
+
+      <!-- Scan Text row -->
+      <div class="action-row" id="textScanRow">
+        <div class="action-left">
+          <div class="action-icon text-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="12" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 7h8M5 10h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="action-label">Scan Text</span>
+        </div>
+        <div class="action-right">
+          <button class="learn-more-btn" data-tooltip="Scans all text blocks on the page and scores each one for AI-generated patterns using sentence structure, vocabulary, and phrase analysis.">Learn More</button>
+        </div>
+      </div>
+
+      <!-- Scan Image row -->
+      <div class="action-row" id="imageScanRow">
+        <div class="action-left">
+          <div class="action-icon image-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="12" rx="1.5" stroke="currentColor" stroke-width="1.4"/><circle cx="6.5" cy="7" r="1.25" stroke="currentColor" stroke-width="1.1"/><path d="M2.5 13l3.5-3.5 2 2 3-4L15.5 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="action-label">Scan Image</span>
+        </div>
+        <div class="action-right">
+          <button class="learn-more-btn" data-tooltip="Pick any image on the page to check if it was AI-generated. Uses the Sightengine API to analyze visual patterns.">Learn More</button>
+        </div>
+      </div>
+
+      <!-- Status / results area -->
+      <div id="statusArea" class="status-area hidden"></div>
+
+      <!-- Text results -->
+      <div id="textResults" class="results hidden">
+        <div class="results-header">
+          <span class="results-title">Text results</span>
+          <button id="textResultsClose" class="results-close">&times;</button>
+        </div>
+        <div id="textList" class="result-list"></div>
+      </div>
+
+      <!-- Image result -->
+      <div id="imageResult" class="results hidden">
+        <div class="results-header">
+          <span class="results-title">Image result</span>
+          <button id="imageResultClose" class="results-close">&times;</button>
+        </div>
+        <div id="imageResultCard" class="result-card"></div>
+      </div>
+    </main>
+
+    <!-- Tooltip (reused) -->
+    <div id="tooltip" class="tooltip hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

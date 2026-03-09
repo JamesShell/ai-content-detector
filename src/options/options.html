@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Detector — Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: #c9d1d9;
+      background: #0d1117;
+      padding: 24px;
+      max-width: 400px;
+    }
+    h1 { font-size: 15px; font-weight: 600; color: #e6edf3; margin-bottom: 4px; }
+    .warn {
+      background: #1c1305;
+      border: 1px solid #3b2e04;
+      color: #d29922;
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin: 10px 0;
+      line-height: 1.4;
+    }
+    label { display: block; font-size: 12px; color: #8b949e; margin: 10px 0 3px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      background: #161b22;
+      color: #e6edf3;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    input[type="text"]:focus { outline: none; border-color: #58a6ff; }
+    button {
+      margin-top: 14px;
+      padding: 6px 16px;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      background: #21262d;
+      color: #c9d1d9;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button:hover { background: #30363d; border-color: #484f58; }
+    .saved { color: #3fb950; font-size: 12px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>API Settings</h1>
+  <div class="warn">
+    Storing API secrets in a browser extension is insecure for production.
+    Use this only for local development.
+  </div>
+
+  <label for="apiUser">Sightengine API User</label>
+  <input type="text" id="apiUser" placeholder="e.g. 123456789" autocomplete="off" />
+
+  <label for="apiSecret">Sightengine API Secret</label>
+  <input type="text" id="apiSecret" placeholder="e.g. AbCdEfGhIjKl" autocomplete="off" />
+
+  <button id="saveBtn">Save</button>
+  <div id="savedMsg" class="saved" style="display:none">Saved</div>
+
+  <script src="options.js"></script>
+</body>
+</html>

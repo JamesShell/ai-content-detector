@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Content Detector",
+  "version": "1.0.0",
+  "description": "Detect AI-generated images and text on any web page.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://api.sightengine.com/*", "<all_urls>"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AI Content Detector"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {}
+}
